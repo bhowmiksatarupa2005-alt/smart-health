@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MedQueue Pro Queue Management - Real-time queue monitoring with transparent priority explanations, estimated wait times, and live status updates for optimal patient experience.">
+    <title>Queue Management - MedQueue Pro</title>
+    <link rel="stylesheet" href="../css/main.css">
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmedqueuep6349back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.12"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
+  </head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-card sticky top-0 z-50">
+        <nav class="max-w-8xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="#2B5A87"/>
+                        <path d="M20 10L28 15V25L20 30L12 25V15L20 10Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="20" r="3" fill="#4A90A4"/>
+                        <path d="M20 17V13M20 27V23M17 20H13M27 20H23" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                        <h1 class="text-xl font-headline font-bold text-primary">MedQueue Pro</h1>
+                        <p class="text-xs text-text-secondary">Healthcare Intelligence</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors duration-300">Home</a>
+                    <a href="patient_registration.html" class="text-text-secondary hover:text-primary transition-colors duration-300">Patient Portal</a>
+                    <a href="queue_management.html" class="text-primary font-semibold border-b-2 border-primary pb-1">Queue Status</a>
+                    <a href="provider_dashboard.html" class="text-text-secondary hover:text-primary transition-colors duration-300">Provider Access</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="patient_registration.html" class="btn btn-outline text-sm">Register Now</a>
+                    <a href="provider_dashboard.html" class="btn btn-primary text-sm">Staff Login</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-surface transition-colors duration-300" aria-label="Toggle mobile menu">
+                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-6 space-y-4">
+                <a href="homepage.html" class="block text-text-secondary hover:text-primary py-2">Home</a>
+                <a href="patient_registration.html" class="block text-text-secondary hover:text-primary py-2">Patient Portal</a>
+                <a href="queue_management.html" class="block text-primary font-semibold py-2">Queue Status</a>
+                <a href="provider_dashboard.html" class="block text-text-secondary hover:text-primary py-2">Provider Access</a>
+                <div class="flex flex-col space-y-3 pt-4">
+                    <a href="patient_registration.html" class="btn btn-outline text-sm">Register Now</a>
+                    <a href="provider_dashboard.html" class="btn btn-primary text-sm">Staff Login</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="bg-gradient-primary text-white py-12">
+        <div class="max-w-8xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-lg rounded-full px-4 py-2">
+                        <span class="status-indicator bg-success"></span>
+                        <span class="text-sm font-medium">Live Queue Updates Active</span>
+                    </div>
+                    <h2 class="text-3xl lg:text-5xl font-headline font-bold">Real-Time Queue Management</h2>
+                    <p class="text-lg text-primary-100 max-w-2xl">Transparent priority-based care delivery with live wait time estimates</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button id="refresh-queue-btn" class="btn bg-white text-primary hover:bg-primary-50 px-6 py-3">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        Refresh Queue
+                    </button>
+                    <button id="notification-settings-btn" class="btn bg-transparent border-2 border-white text-white hover:bg-white/10 px-6 py-3">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
+                        Notifications
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Queue Statistics Overview -->
+    <section class="py-8 bg-white border-b border-surface">
+        <div class="max-w-8xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Total Waiting -->
+                <div class="text-center space-y-2">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-primary-100 rounded-xl mb-2">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <div class="text-3xl font-headline font-bold text-primary">60</div>
+                    <div class="text-sm text-text-secondary">Total Waiting</div>
+                </div>
+
+                <!-- Average Wait -->
+                <div class="text-center space-y-2">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-warning-100 rounded-xl mb-2">
+                        <svg class="w-6 h-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="text-3xl font-headline font-bold text-warning">28 min</div>
+                    <div class="text-sm text-text-secondary">Avg. Wait Time</div>
+                </div>
+
+                <!-- Critical Cases -->
+                <div class="text-center space-y-2">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-error-100 rounded-xl mb-2">
+                        <svg class="w-6 h-6 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                    </div>
+                    <div class="text-3xl font-headline font-bold text-error">3</div>
+                    <div class="text-sm text-text-secondary">Critical Priority</div>
+                </div>
+
+                <!-- Active Providers -->
+                <div class="text-center space-y-2">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-success-100 rounded-xl mb-2">
+                        <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <div class="text-3xl font-headline font-bold text-success">12</div>
+                    <div class="text-sm text-text-secondary">Providers Active</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Department Queue Tabs -->
+    <section class="py-8 bg-surface">
+        <div class="max-w-8xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-wrap gap-3 mb-6">
+                <button class="department-tab active px-6 py-3 rounded-lg font-semibold transition-all duration-300 bg-primary text-white" data-department="all">
+                    All Departments
+                </button>
+                <button class="department-tab px-6 py-3 rounded-lg font-semibold transition-all duration-300 bg-white text-text-secondary hover:bg-primary-50" data-department="emergency">
+                    Emergency
+                </button>
+                <button class="department-tab px-6 py-3 rounded-lg font-semibold transition-all duration-300 bg-white text-text-secondary hover:bg-primary-50" data-department="general">
+                    General Care
+                </button>
+                <button class="department-tab px-6 py-3 rounded-lg font-semibold transition-all duration-300 bg-white text-text-secondary hover:bg-primary-50" data-department="specialist">
+                    Specialists
+                </button>
+                <button class="department-tab px-6 py-3 rounded-lg font-semibold transition-all duration-300 bg-white text-text-secondary hover:bg-primary-50" data-department="diagnostic">
+                    Diagnostics
+                </button>
+            </div>
+
+            <!-- Filter and Search -->
+            <div class="flex flex-col lg:flex-row gap-4 mb-6">
+                <div class="flex-1 relative">
+                    <input type="text" id="queue-search" placeholder="Search by patient ID or name..." class="input pl-12">
+                    <svg class="w-5 h-5 text-text-secondary absolute left-4 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+                <div class="flex gap-3">
+                    <button id="filter-btn" class="btn btn-outline px-6 py-3">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                        </svg>
+                        Filter
+                    </button>
+                    <button id="reset-filter-btn" class="btn bg-surface text-text-secondary hover:bg-primary-50 px-6 py-3">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Priority Legend -->
+    <section class="py-6 bg-white border-b border-surface">
+        <div class="max-w-8xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-wrap items-center gap-6">
+                <h3 class="text-lg font-headline font-bold text-primary">Priority Levels:</h3>
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="status-indicator status-urgent"></span>
+                        <span class="text-sm font-medium text-text-secondary">Critical (Immediate)</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-error-400"></span>
+                        <span class="text-sm font-medium text-text-secondary">High Priority (0-15 min)</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-warning"></span>
+                        <span class="text-sm font-medium text-text-secondary">Medium Priority (15-30 min)</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-primary"></span>
+                        <span class="text-sm font-medium text-text-secondary">Standard (30-45 min)</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="status-indicator status-active"></span>
+                        <span class="text-sm font-medium text-text-secondary">Low Priority (45+ min)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Queue List -->
+    <section class="py-8 bg-background">
+        <div class="max-w-8xl mx-auto px-6 lg:px-8">
+            <div id="queue-container" class="space-y-4">
+                <!-- Critical Priority Patient -->
+                <div class="card p-6 border-l-4 border-error hover-lift card-hover" data-department="emergency" data-priority="critical">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-error-100 rounded-full flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="flex-1 space-y-2">
+                                <div class="flex items-center space-x-3">
+                                    <h4 class="text-lg font-headline font-bold text-primary">Patient #ER-2401</h4>
+                                    <span class="badge badge-error">Critical Priority</span>
+                                    <span class="badge bg-error-50 text-error-700">Emergency</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Registered: 3:45 PM | Check-in: 3:47 PM</p>
+                                <div class="flex items-center space-x-2 text-sm">
+                                    <svg class="w-4 h-4 text-error" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span class="text-error font-semibold">Immediate attention required - Chest pain with cardiac symptoms</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end space-y-2">
+                            <div class="text-right">
+                                <div class="text-2xl font-headline font-bold text-error">Now</div>
+                                <div class="text-xs text-text-secondary">Being Called</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="status-indicator status-urgent"></span>
+                                <span class="text-xs font-medium text-error">In Progress</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- High Priority Patient -->
+                <div class="card p-6 border-l-4 border-error-400 hover-lift card-hover" data-department="emergency" data-priority="high">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-error-100 rounded-full flex items-center justify-center">
+                                    <span class="text-xl font-headline font-bold text-error">2</span>
+                                </div>
+                            </div>
+                            <div class="flex-1 space-y-2">
+                                <div class="flex items-center space-x-3">
+                                    <h4 class="text-lg font-headline font-bold text-primary">Patient #ER-2402</h4>
+                                    <span class="badge bg-error-100 text-error-700">High Priority</span>
+                                    <span class="badge bg-error-50 text-error-700">Emergency</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Registered: 3:52 PM | Check-in: 3:54 PM</p>
+                                <div class="flex items-center space-x-2 text-sm">
+                                    <svg class="w-4 h-4 text-warning" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span class="text-text-secondary">Severe laceration requiring immediate suturing</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end space-y-2">
+                            <div class="text-right">
+                                <div class="text-2xl font-headline font-bold text-error-400">5-10 min</div>
+                                <div class="text-xs text-text-secondary">Estimated Wait</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-error-400 animate-pulse"></span>
+                                <span class="text-xs font-medium text-error-400">Next in Line</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medium Priority Patient -->
+                <div class="card p-6 border-l-4 border-warning hover-lift card-hover" data-department="general" data-priority="medium">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-warning-100 rounded-full flex items-center justify-center">
+                                    <span class="text-xl font-headline font-bold text-warning">3</span>
+                                </div>
+                            </div>
+                            <div class="flex-1 space-y-2">
+                                <div class="flex items-center space-x-3">
+                                    <h4 class="text-lg font-headline font-bold text-primary">Patient #GC-1523</h4>
+                                    <span class="badge badge-warning">Medium Priority</span>
+                                    <span class="badge bg-primary-50 text-primary-700">General Care</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Registered: 3:30 PM | Check-in: 3:35 PM</p>
+                                <div class="flex items-center space-x-2 text-sm">
+                                    <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span class="text-text-secondary">Persistent fever and respiratory symptoms - Requires examination</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end space-y-2">
+                            <div class="text-right">
+                                <div class="text-2xl font-headline font-bold text-warning">15-20 min</div>
+                                <div class="text-xs text-text-secondary">Estimated Wait</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="status-indicator status-waiting"></span>
+                                <span class="text-xs font-medium text-warning">Waiting</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standard Priority Patient -->
+                <div class="card p-6 border-l-4 border-primary hover-lift card-hover" data-department="specialist" data-priority="standard">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                                    <span class="text-xl font-headline font-bold text-primary">4</span>
+                                </div>
+                            </div>
+                            <div class="flex-1 space-y-2">
+                                <div class="flex items-center space-x-3">
+                                    <h4 class="text-lg font-headline font-bold text-primary">Patient #SP-0847</h4>
+                                    <span class="badge badge-primary">Standard</span>
+                                    <span class="badge bg-secondary-50 text-secondary-700">Cardiology</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Registered: 3:15 PM | Check-in: 3:20 PM</p>
+                                <div class="flex items-center space-x-2 text-sm">
+                                    <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span class="text-text-secondary">Scheduled follow-up consultation - Routine cardiac assessment</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end space-y-2">
+                            <div class="text-right">
+                                <div class="text-2xl font-headline font-bold text-primary">30-35 min</div>
+                                <div class="text-xs text-text-secondary">Estimated Wait</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-primary animate-pulse"></span>
+                                <span class="text-xs font-medium text-primary">Waiting</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standard Priority Patient 2 -->
+                <div class="card p-6 border-l-4 border-primary hover-lift card-hover" data-department="diagnostic" data-priority="standard">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                                    <span class="text-xl font-headline font-bold text-primary">5</span>
+                                </div>
+                            </div>
+                            <div class="flex-1 space-y-2">
+                                <div class="flex items-center space-x-3">
+                                    <h4 class="text-lg font-headline font-bold text-primary">Patient #DG-2156</h4>
+                                    <span class="badge badge-primary">Standard</span>
+                                    <span class="badge bg-accent-50 text-accent-700">Lab & Imaging</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Registered: 3:10 PM | Check-in: 3:18 PM</p>
+                                <div class="flex items-center space-x-2 text-sm">
+                                    <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span class="text-text-secondary">Blood work and X-ray imaging - Routine diagnostic procedures</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end space-y-2">
+                            <div class="text-right">
+                                <div class="text-2xl font-headline font-bold text-primary">35-40 min</div>
+                                <div class="text-xs text-text-secondary">Estimated Wait</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-primary animate-pulse"></span>
+                                <span class="text-xs font-medium text-primary">Waiting</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Low Priority Patient -->
+                <div class="card p-6 border-l-4 border-success hover-lift card-hover" data-department="general" data-priority="low">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-success-100 rounded-full flex items-center justify-center">
+                                    <span class="text-xl font-headline font-bold text-success">6</span>
+                                </div>
+                            </div>
+                            <div class="flex-1 space-y-2">
+                                <div class="flex items-center space-x-3">
+                                    <h4 class="text-lg font-headline font-bold text-primary">Patient #GC-1524</h4>
+                                    <span class="badge badge-success">Low Priority</span>
+                                    <span class="badge bg-primary-50 text-primary-700">General Care</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Registered: 2:55 PM | Check-in: 3:05 PM</p>
+                                <div class="flex items-center space-x-2 text-sm">
+                                    <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span class="text-text-secondary">Minor skin irritation - Non-urgent consultation</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end space-y-2">
+                            <div class="text-right">
+                                <div class="text-2xl font-headline font-bold text-success">45-50 min</div>
+                                <div class="text-xs text-text-secondary">Estimated Wait</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="status-indicator status-active"></span>
+                                <span class="text-xs font-medium text-success">Waiting</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-8">
+                <button class="btn btn-outline px-8 py-3">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                    Load More Patients
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Priority Explanation Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-8xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl lg:text-4xl font-headline font-bold text-primary mb-4">Understanding Priority-Based Care</h3>
+                <p class="text-lg text-text-secondary max-w-2xl mx-auto">Transparent explanations of how we prioritize patient care to ensure optimal outcomes</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Medical Urgency -->
+                <div class="card p-6 space-y-4">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-error-100 rounded-xl">
+                        <svg class="w-6 h-6 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-headline font-bold text-primary">Medical Urgency</h4>
+                    <p class="text-text-secondary">Life-threatening conditions receive immediate attention. Critical patients are fast-tracked based on clinical assessment and vital signs monitoring.</p>
+                </div>
+
+                <!-- Wait Time Fairness -->
+                <div class="card p-6 space-y-4">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-primary-100 rounded-xl">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-headline font-bold text-primary">Wait Time Fairness</h4>
+                    <p class="text-secondary">Patients with similar priority levels are seen in order of arrival. Our system ensures no one waits unnecessarily while maintaining clinical priorities.</p>
+                </div>
+
+                <!-- Resource Optimization -->
+                <div class="card p-6 space-y-4">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-secondary-100 rounded-xl">
+                        <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-headline font-bold text-primary">Resource Optimization</h4>
+                    <p class="text-text-secondary">Smart allocation of medical staff and facilities ensures efficient patient flow while maintaining quality care standards across all departments.</p>
+                </div>
+
+                <!-- Real-Time Updates -->
+                <div class="card p-6 space-y-4">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-accent-100 rounded-xl">
+                        <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-headline font-bold text-primary">Real-Time Updates</h4>
+                    <p class="text-text-secondary">Continuous monitoring and instant notifications keep you informed of your queue position and any changes in estimated wait times.</p>
+                </div>
+
+                <!-- Family Communication -->
+                <div class="card p-6 space-y-4">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-success-100 rounded-xl">
+                        <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-headline font-bold text-primary">Family Communication</h4>
+                    <p class="text-text-secondary">Automated notifications keep family members informed of patient status, reducing anxiety and improving the overall care experience.</p>
+                </div>
+
+                <!-- Emergency Protocols -->
+                <div class="card p-6 space-y-4">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-warning-100 rounded-xl">
+                        <svg class="w-6 h-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-headline font-bold text-primary">Emergency Protocols</h4>
+                    <p class="text-text-secondary">Seamless integration with emergency response systems ensures critical cases receive immediate medical intervention without delay.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification Preferences Modal (Hidden by default) -->
+    <div id="notification-modal" class="hidden fixed inset-0 bg-primary-900/50 backdrop-blur-sm z-90 flex items-center justify-center p-6">
+        <div class="modal max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-headline font-bold text-primary">Notification Preferences</h3>
+                    <button id="close-modal-btn" class="p-2 hover:bg-surface rounded-lg transition-colors duration-300">
+                        <svg class="w-6 h-6 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- SMS Notifications -->
+                    <div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary">SMS Notifications</h4>
+                                <p class="text-sm text-text-secondary">Receive text updates on your mobile device</p>
+                            </div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-surface peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-100 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                        </label>
+                    </div>
+
+                    <!-- Email Notifications -->
+                    <div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 bg-secondary-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary">Email Notifications</h4>
+                                <p class="text-sm text-text-secondary">Get detailed updates via email</p>
+                            </div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-surface peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-100 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                        </label>
+                    </div>
+
+                    <!-- Push Notifications -->
+                    <div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 bg-accent-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary">Push Notifications</h4>
+                                <p class="text-sm text-text-secondary">Instant alerts on your device</p>
+                            </div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer">
+                            <div class="w-11 h-6 bg-surface peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-100 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex gap-4">
+                    <button class="btn btn-primary flex-1">Save Preferences</button>
+                    <button id="cancel-modal-btn" class="btn btn-outline flex-1">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 text-white py-12">
+        <div class="max-w-8xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Company Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="8" fill="#4A90A4"/>
+                            <path d="M20 10L28 15V25L20 30L12 25V15L20 10Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="20" cy="20" r="3" fill="white"/>
+                        </svg>
+                        <span class="text-xl font-headline font-bold">MedQueue Pro</span>
+                    </div>
+                    <p class="text-primary-200 text-sm">Transforming healthcare waiting into caring through intelligent queue management.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-headline font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-primary-200">
+                        <li><a href="homepage.html" class="hover:text-white transition-colors duration-300">Home</a></li>
+                        <li><a href="patient_registration.html" class="hover:text-white transition-colors duration-300">Patient Portal</a></li>
+                        <li><a href="queue_management.html" class="hover:text-white transition-colors duration-300">Queue Status</a></li>
+                        <li><a href="provider_dashboard.html" class="hover:text-white transition-colors duration-300">Provider Access</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h4 class="font-headline font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-primary-200">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Terms of Service</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">HIPAA Compliance</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-headline font-bold mb-4">Contact Support</h4>
+                    <ul class="space-y-3 text-primary-200">
+                        <li class="flex items-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>support@medqueuepro.com</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span>24/7 Support Available</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-primary-800 pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <p class="text-primary-200 text-sm">© 2025 MedQueue Pro. All Rights Reserved.</p>
+                <div class="flex items-center space-x-4">
+                    <span class="text-primary-200 text-sm">Certified Healthcare Technology</span>
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-success-200" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="text-xs text-primary-200">HIPAA Compliant</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Department Tab Filtering
+        const departmentTabs = document.querySelectorAll('.department-tab');
+        const queueItems = document.querySelectorAll('#queue-container > div');
+
+        departmentTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                departmentTabs.forEach(t => {
+                    t.classList.remove('active', 'bg-primary', 'text-white');
+                    t.classList.add('bg-white', 'text-text-secondary');
+                });
+
+                // Add active class to clicked tab
+                this.classList.add('active', 'bg-primary', 'text-white');
+                this.classList.remove('bg-white', 'text-text-secondary');
+
+                const department = this.getAttribute('data-department');
+
+                // Filter queue items
+                queueItems.forEach(item => {
+                    if (department === 'all' || item.getAttribute('data-department') === department) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Notification Modal
+        const notificationBtn = document.getElementById('notification-settings-btn');
+        const notificationModal = document.getElementById('notification-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const cancelModalBtn = document.getElementById('cancel-modal-btn');
+
+        notificationBtn.addEventListener('click', function() {
+            notificationModal.classList.remove('hidden');
+        });
+
+        closeModalBtn.addEventListener('click', function() {
+            notificationModal.classList.add('hidden');
+        });
+
+        cancelModalBtn.addEventListener('click', function() {
+            notificationModal.classList.add('hidden');
+        });
+
+        // Close modal on outside click
+        notificationModal.addEventListener('click', function(e) {
+            if (e.target === notificationModal) {
+                notificationModal.classList.add('hidden');
+            }
+        });
+
+        // Refresh Queue Button
+        document.getElementById('refresh-queue-btn').addEventListener('click', function() {
+            const btn = this;
+            const icon = btn.querySelector('svg');
+            
+            // Add rotation animation
+            icon.style.animation = 'spin 1s linear';
+            
+            // Simulate refresh
+            setTimeout(() => {
+                icon.style.animation = '';
+                // Show success feedback
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Updated';
+                btn.classList.add('bg-success', 'hover:bg-success-600');
+                btn.classList.remove('bg-white', 'text-primary');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('bg-success', 'hover:bg-success-600');
+                    btn.classList.add('bg-white', 'text-primary');
+                }, 2000);
+            }, 1000);
+        });
+
+        // Add spin animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Search Functionality
+        const searchInput = document.getElementById('queue-search');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            queueItems.forEach(item => {
+                const patientId = item.querySelector('h4').textContent.toLowerCase();
+                if (patientId.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Auto-refresh queue every 30 seconds
+        setInterval(() => {
+            console.log('Auto-refreshing queue data...');
+            // In production, this would fetch real-time data from the server
+        }, 30000);
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary Colors - Healthcare Trust Spectrum */
+    --color-primary: #2B5A87; /* blue-800 */
+    --color-primary-50: #E8EEF4;
+    --color-primary-100: #C5D5E4;
+    --color-primary-200: #9EBAD3;
+    --color-primary-300: #779FC2;
+    --color-primary-400: #5A8AB5;
+    --color-primary-500: #3D75A8;
+    --color-primary-600: #2B5A87; /* base */
+    --color-primary-700: #234A6F;
+    --color-primary-800: #1B3A57;
+    --color-primary-900: #132A3F;
+
+    /* Secondary Colors - Calming Professionalism */
+    --color-secondary: #4A90A4; /* cyan-600 */
+    --color-secondary-50: #E9F4F7;
+    --color-secondary-100: #C8E3EA;
+    --color-secondary-200: #A3D1DD;
+    --color-secondary-300: #7EBFD0;
+    --color-secondary-400: #64B0C6;
+    --color-secondary-500: #4A90A4; /* base */
+    --color-secondary-600: #3D7A8D;
+    --color-secondary-700: #316376;
+    --color-secondary-800: #254D5F;
+    --color-secondary-900: #193748;
+
+    /* Accent Colors - Urgent Priority */
+    --color-accent: #E8744A; /* orange-500 */
+    --color-accent-50: #FDF3EF;
+    --color-accent-100: #FAE0D6;
+    --color-accent-200: #F6CBBA;
+    --color-accent-300: #F2B69E;
+    --color-accent-400: #EE9D74;
+    --color-accent-500: #E8744A; /* base */
+    --color-accent-600: #D5603A;
+    --color-accent-700: #B84D2B;
+    --color-accent-800: #9A3B1F;
+    --color-accent-900: #7C2A14;
+
+    /* Background Colors */
+    --color-background: #FAFBFC; /* gray-50 */
+    --color-surface: #F4F6F8; /* gray-100 */
+
+    /* Text Colors */
+    --color-text-primary: #1A2B3D; /* slate-900 */
+    --color-text-secondary: #5A6B7D; /* slate-600 */
+
+    /* Semantic Colors */
+    --color-success: #2D7D32; /* green-700 */
+    --color-success-50: #E8F5E9;
+    --color-success-100: #C8E6C9;
+    --color-success-200: #A5D6A7;
+    --color-success-300: #81C784;
+    --color-success-400: #66BB6A;
+    --color-success-500: #4CAF50;
+    --color-success-600: #43A047;
+    --color-success-700: #2D7D32; /* base */
+    --color-success-800: #1B5E20;
+    --color-success-900: #0D4715;
+
+    --color-warning: #F57C00; /* orange-700 */
+    --color-warning-50: #FFF3E0;
+    --color-warning-100: #FFE0B2;
+    --color-warning-200: #FFCC80;
+    --color-warning-300: #FFB74D;
+    --color-warning-400: #FFA726;
+    --color-warning-500: #FF9800;
+    --color-warning-600: #FB8C00;
+    --color-warning-700: #F57C00; /* base */
+    --color-warning-800: #EF6C00;
+    --color-warning-900: #E65100;
+
+    --color-error: #C62828; /* red-700 */
+    --color-error-50: #FFEBEE;
+    --color-error-100: #FFCDD2;
+    --color-error-200: #EF9A9A;
+    --color-error-300: #E57373;
+    --color-error-400: #EF5350;
+    --color-error-500: #F44336;
+    --color-error-600: #E53935;
+    --color-error-700: #C62828; /* base */
+    --color-error-800: #B71C1C;
+    --color-error-900: #8B0000;
+
+    /* Shadow Definitions */
+    --shadow-card: 0 4px 20px rgba(43, 90, 135, 0.08);
+    --shadow-modal: 0 8px 32px rgba(43, 90, 135, 0.12);
+    --shadow-hover: 0 6px 24px rgba(43, 90, 135, 0.10);
+
+    /* Border Radius */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+
+    /* Transitions */
+    --transition-base: 300ms ease-out;
+  }
+*  {
+    
+  }
+
+  body {
+    @apply bg-background text-text-primary font-body;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
+  }
+}
+
+@layer components {
+  /* Card Components */
+  .card {
+    @apply bg-white rounded-lg;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-hover {
+    @apply transition-shadow duration-300;
+  }
+
+  .card-hover:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Modal Components */
+  .modal {
+    @apply bg-white rounded-xl;
+    box-shadow: var(--shadow-modal);
+  }
+
+  /* Button Base Styles */
+  .btn {
+    @apply font-cta font-semibold rounded-lg px-6 py-3 transition-all duration-300 inline-flex items-center justify-center;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-700 active:bg-primary-800;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white hover:bg-secondary-600 active:bg-secondary-700;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-white hover:bg-accent-600 active:bg-accent-700;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-white;
+  }
+
+  /* Form Elements */
+  .input {
+    @apply w-full px-4 py-3 border border-surface rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300;
+  }
+
+  .input-error {
+    @apply border-error focus:ring-error;
+  }
+
+  /* Badge Components */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-success {
+    @apply bg-success-100 text-success-700;
+  }
+
+  .badge-warning {
+    @apply bg-warning-100 text-warning-700;
+  }
+
+  .badge-error {
+    @apply bg-error-100 text-error-700;
+  }
+
+  .badge-primary {
+    @apply bg-primary-100 text-primary-700;
+  }
+
+  /* Queue Status Indicators */
+  .status-indicator {
+    @apply w-3 h-3 rounded-full animate-pulse;
+  }
+
+  .status-active {
+    @apply bg-success;
+  }
+
+  .status-waiting {
+    @apply bg-warning;
+  }
+
+  .status-urgent {
+    @apply bg-error;
+  }
+
+  /* Data Table Styles */
+  .table-container {
+    @apply overflow-x-auto rounded-lg border border-surface;
+  }
+
+  .table {
+    @apply w-full text-left;
+  }
+
+  .table th {
+    @apply bg-surface px-6 py-4 text-sm font-semibold text-text-primary border-b border-surface;
+  }
+
+  .table td {
+    @apply px-6 py-4 text-sm text-text-secondary border-b border-surface;
+  }
+
+  .table tbody tr:hover {
+    @apply bg-background transition-colors duration-200;
+  }
+
+  /* Animation Utilities */
+  .fade-in {
+    animation: fadeIn var(--transition-base);
+  }
+
+  .slide-up {
+    animation: slideUp var(--transition-base);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Micro-interaction Utilities */
+  .hover-lift {
+    @apply transition-transform duration-300;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1;
+  }
+
+  /* Focus Visible Styles */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  /* Text Utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Scrollbar Styling */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-surface rounded-full;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-primary-300 rounded-full hover:bg-primary-400;
+  }
+
+  /* Gradient Utilities */
+  .gradient-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-600) 100%);
+  }
+
+  .gradient-secondary {
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-600) 100%);
+  }
+
+  /* Glass Morphism Effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg;
+  }
+}
